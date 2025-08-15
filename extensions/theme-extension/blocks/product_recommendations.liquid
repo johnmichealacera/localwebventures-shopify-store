@@ -1,0 +1,129 @@
+{% comment %}
+  Product Recommendations Block
+  This block shows recommended products based on the current product
+  It demonstrates how your app can customize the store appearance
+{% endcomment %}
+
+<div class="product-recommendations" style="margin: 20px 0; padding: 20px; border: 1px solid #e1e1e1; border-radius: 8px;">
+  <h3 style="margin-bottom: 15px; color: {{ block.settings.heading_color }};">
+    {{ block.settings.heading_text | default: 'You might also like' }}
+  </h3>
+  
+  {% if block.settings.show_reason %}
+    <p style="font-size: 14px; color: #666; margin-bottom: 15px;">
+      Based on: {{ block.settings.recommendation_reason | default: 'Similar products' }}
+    </p>
+  {% endif %}
+  
+  <div class="recommendations-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+    {% comment %}
+      This is where your app would inject recommended products
+      You can use metafields, app blocks, or dynamic content
+    {% endcomment %}
+    
+    {% if block.settings.demo_mode %}
+      {% comment %} Demo products for testing {% endcomment %}
+      <div class="recommendation-item" style="text-align: center; padding: 10px;">
+        <div style="width: 100px; height: 100px; background: #f0f0f0; margin: 0 auto 10px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+          <span style="color: #999;">Demo</span>
+        </div>
+        <h4 style="margin: 0; font-size: 14px;">Sample Product 1</h4>
+        <p style="margin: 5px 0; color: #666; font-size: 12px;">$29.99</p>
+      </div>
+      
+      <div class="recommendation-item" style="text-align: center; padding: 10px;">
+        <div style="width: 100px; height: 100px; background: #f0f0f0; margin: 0 auto 10px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+          <span style="color: #999;">Demo</span>
+        </div>
+        <h4 style="margin: 0; font-size: 14px;">Sample Product 2</h4>
+        <p style="margin: 5px 0; color: #666; font-size: 12px;">$39.99</p>
+      </div>
+      
+      <div class="recommendation-item" style="text-align: center; padding: 10px;">
+        <div style="width: 100px; height: 100px; background: #f0f0f0; margin: 0 auto 10px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+          <span style="color: #999;">Demo</span>
+        </div>
+        <h4 style="margin: 0; font-size: 14px;">Sample Product 3</h4>
+        <p style="margin: 5px 0; color: #666; font-size: 12px;">$49.99</p>
+      </div>
+    {% else %}
+      {% comment %} Real recommendations from your app {% endcomment %}
+      <p style="grid-column: 1 / -1; text-align: center; color: #999; font-style: italic;">
+        Loading recommendations...
+      </p>
+    {% endif %}
+  </div>
+  
+  {% if block.settings.show_cta %}
+    <div style="text-align: center; margin-top: 20px;">
+      <a href="{{ block.settings.cta_link | default: '/collections/all' }}" 
+         style="display: inline-block; padding: 10px 20px; background: {{ block.settings.cta_color | default: '#007acc' }}; color: white; text-decoration: none; border-radius: 5px;">
+        {{ block.settings.cta_text | default: 'View All Products' }}
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Product Recommendations",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_text",
+      "label": "Heading Text",
+      "default": "You might also like"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#333333"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reason",
+      "label": "Show recommendation reason",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "recommendation_reason",
+      "label": "Recommendation Reason",
+      "default": "Similar products"
+    },
+    {
+      "type": "checkbox",
+      "id": "demo_mode",
+      "label": "Show demo products",
+      "default": true,
+      "info": "Enable this to see sample products while testing"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show call-to-action button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Button Text",
+      "default": "View All Products"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button Link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "color",
+      "id": "cta_color",
+      "label": "Button Color",
+      "default": "#007acc"
+    }
+  ]
+}
+{% endschema %}

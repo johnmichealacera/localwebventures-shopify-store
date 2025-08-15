@@ -1,0 +1,212 @@
+{% comment %}
+  Product Badge Block
+  This block shows dynamic product information from your app
+  It can display inventory status, special offers, or custom flags
+{% endcomment %}
+
+{% assign product_id = product.id | split: '/' | last %}
+{% assign badge_type = block.settings.badge_type | default: 'inventory' %}
+{% assign badge_position = block.settings.badge_position | default: 'top-right' %}
+
+{% comment %}
+  Position classes for the badge
+{% endcomment %}
+{% case badge_position %}
+  {% when 'top-left' %}
+    {% assign position_class = 'badge-top-left' %}
+  {% when 'top-right' %}
+    {% assign position_class = 'badge-top-right' %}
+  {% when 'bottom-left' %}
+    {% assign position_class = 'badge-bottom-left' %}
+  {% when 'bottom-right' %}
+    {% assign position_class = 'badge-bottom-right' %}
+  {% else %}
+    {% assign position_class = 'badge-top-right' %}
+{% endcase %}
+
+{% comment %}
+  Badge content based on type
+{% endcomment %}
+{% case badge_type %}
+  {% when 'inventory' %}
+    {% assign badge_text = 'In Stock' %}
+    {% assign badge_color = '#28a745' %}
+    {% assign badge_bg = '#d4edda' %}
+    {% if product.available == false %}
+      {% assign badge_text = 'Out of Stock' %}
+      {% assign badge_color = '#dc3545' %}
+      {% assign badge_bg = '#f8d7da' %}
+    {% endif %}
+  {% when 'sale' %}
+    {% assign badge_text = 'Sale' %}
+    {% assign badge_color = '#dc3545' %}
+    {% assign badge_bg = '#f8d7da' %}
+  {% when 'new' %}
+    {% assign badge_text = 'New' %}
+    {% assign badge_color = '#17a2b8' %}
+    {% assign badge_bg = '#d1ecf1' %}
+  {% when 'featured' %}
+    {% assign badge_text = 'Featured' %}
+    {% assign badge_color = '#ffc107' %}
+    {% assign badge_bg = '#fff3cd' %}
+  {% when 'custom' %}
+    {% assign badge_text = block.settings.custom_text | default: 'Special' %}
+    {% assign badge_color = block.settings.custom_color | default: '#6f42c1' %}
+    {% assign badge_bg = block.settings.custom_bg | default: '#e2d9f3' %}
+  {% else %}
+    {% assign badge_text = 'Special' %}
+    {% assign badge_color = '#6f42c1' %}
+    {% assign badge_bg = '#e2d9f3' %}
+{% endcase %}
+
+{% comment %}
+  Only show badge if conditions are met
+{% endcomment %}
+{% assign show_badge = false %}
+{% case badge_type %}
+  {% when 'inventory' %}
+    {% assign show_badge = true %}
+  {% when 'sale' %}
+    {% if product.compare_at_price > product.price %}
+      {% assign show_badge = true %}
+    {% endif %}
+  {% when 'new' %}
+    {% assign product_age = 'now' | date: '%s' | minus: product.created_at | date: '%s' %}
+    {% if product_age < 2592000 %}
+      {% assign show_badge = true %}
+    {% endif %}
+  {% when 'featured' %}
+    {% if product.tags contains 'featured' %}
+      {% assign show_badge = true %}
+    {% endif %}
+  {% when 'custom' %}
+    {% assign show_badge = true %}
+  {% else %}
+    {% assign show_badge = true %}
+{% endcase %}
+
+{% if show_badge %}
+  <div class="product-badge {{ position_class }}" 
+       style="position: absolute; 
+              padding: 4px 8px; 
+              border-radius: 4px; 
+              font-size: 12px; 
+              font-weight: bold; 
+              color: {{ badge_color }}; 
+              background: {{ badge_bg }};
+              border: 1px solid {{ badge_color }};
+              z-index: 10;
+              {% case badge_position %}
+                {% when 'top-left' %}
+                  top: 10px; left: 10px;
+                {% when 'top-right' %}
+                  top: 10px; right: 10px;
+                {% when 'bottom-left' %}
+                  bottom: 10px; left: 10px;
+                {% when 'bottom-right' %}
+                  bottom: 10px; right: 10px;
+              {% endcase %}">
+    {{ badge_text }}
+  </div>
+{% endif %}
+
+{% comment %}
+  Add custom CSS for responsive design
+{% endcomment %}
+<style>
+  .product-badge {
+    transition: all 0.3s ease;
+  }
+  
+  .product-badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  
+  @media (max-width: 768px) {
+    .product-badge {
+      font-size: 10px;
+      padding: 3px 6px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product Badge",
+  "target": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "badge_type",
+      "label": "Badge Type",
+      "options": [
+        {
+          "value": "inventory",
+          "label": "Inventory Status"
+        },
+        {
+          "value": "sale",
+          "label": "Sale Badge"
+        },
+        {
+          "value": "new",
+          "label": "New Product"
+        },
+        {
+          "value": "featured",
+          "label": "Featured Product"
+        },
+        {
+          "value": "custom",
+          "label": "Custom Badge"
+        }
+      ],
+      "default": "inventory"
+    },
+    {
+      "type": "select",
+      "id": "badge_position",
+      "label": "Badge Position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top Left"
+        },
+        {
+          "value": "top-right",
+          "label": "Top Right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom Left"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom Right"
+        }
+      ],
+      "default": "top-right"
+    },
+    {
+      "type": "text",
+      "id": "custom_text",
+      "label": "Custom Badge Text",
+      "default": "Special",
+      "info": "Only used when Badge Type is set to Custom"
+    },
+    {
+      "type": "color",
+      "id": "custom_color",
+      "label": "Custom Text Color",
+      "default": "#6f42c1"
+    },
+    {
+      "type": "color",
+      "id": "custom_bg",
+      "label": "Custom Background Color",
+      "default": "#e2d9f3"
+    }
+  ]
+}
+{% endschema %}

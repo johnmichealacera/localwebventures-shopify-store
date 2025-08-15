@@ -1,0 +1,377 @@
+/**
+ * App Styles for Theme Extensions
+ * This file provides consistent styling for your app's theme blocks
+ */
+
+/* Product Recommendations Block */
+.product-recommendations {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.product-recommendations:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.product-recommendations h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 15px 0;
+  color: #333;
+}
+
+.product-recommendations .recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.recommendation-item {
+  text-align: center;
+  padding: 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.recommendation-item:hover {
+  border-color: #007acc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 123, 204, 0.15);
+}
+
+.recommendation-item img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.recommendation-item h4 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0 0 8px 0;
+  color: #333;
+}
+
+.recommendation-item p {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0 0 12px 0;
+  font-weight: 600;
+}
+
+.recommendation-item a {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #007acc;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.recommendation-item a:hover {
+  background: #0056b3;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 123, 204, 0.3);
+}
+
+/* Product Badge Block */
+.product-badge {
+  position: absolute;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 10;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.product-badge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Badge Position Classes */
+.badge-top-left {
+  top: 12px;
+  left: 12px;
+}
+
+.badge-top-right {
+  top: 12px;
+  right: 12px;
+}
+
+.badge-bottom-left {
+  bottom: 12px;
+  left: 12px;
+}
+
+.badge-bottom-right {
+  bottom: 12px;
+  right: 12px;
+}
+
+/* Badge Type Styles */
+.badge-inventory {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+  border: 2px solid #28a745;
+}
+
+.badge-sale {
+  background: linear-gradient(135deg, #dc3545, #e83e8c);
+  color: white;
+  border: 2px solid #dc3545;
+}
+
+.badge-new {
+  background: linear-gradient(135deg, #17a2b8, #6f42c1);
+  color: white;
+  border: 2px solid #17a2b8;
+}
+
+.badge-featured {
+  background: linear-gradient(135deg, #ffc107, #fd7e14);
+  color: #212529;
+  border: 2px solid #ffc107;
+}
+
+.badge-custom {
+  background: linear-gradient(135deg, #6f42c1, #e83e8c);
+  color: white;
+  border: 2px solid #6f42c1;
+}
+
+/* Star Rating Block */
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.star-rating .stars {
+  color: #ffc107;
+  font-size: 1.2rem;
+}
+
+.star-rating .rating-text {
+  font-size: 0.9rem;
+  color: #666;
+  margin-left: 8px;
+}
+
+.star-rating .thumbs-up {
+  margin-left: 8px;
+  opacity: 0.8;
+}
+
+/* Inventory Status */
+.inventory-status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.inventory-status.in-stock {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.inventory-status.low-stock {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.inventory-status.out-of-stock {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Call to Action Buttons */
+.cta-button {
+  display: inline-block;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #007acc, #0056b3);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.cta-button:hover {
+  background: linear-gradient(135deg, #0056b3, #004085);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 123, 204, 0.3);
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .product-recommendations {
+    margin: 15px 0;
+    padding: 15px;
+  }
+  
+  .product-recommendations h3 {
+    font-size: 1.25rem;
+  }
+  
+  .product-recommendations .recommendations-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+  }
+  
+  .recommendation-item {
+    padding: 10px;
+  }
+  
+  .recommendation-item img {
+    height: 100px;
+  }
+  
+  .recommendation-item h4 {
+    font-size: 0.9rem;
+  }
+  
+  .recommendation-item p {
+    font-size: 0.8rem;
+  }
+  
+  .product-badge {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+  }
+  
+  .badge-top-left,
+  .badge-top-right,
+  .badge-bottom-left,
+  .badge-bottom-right {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-recommendations .recommendations-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .recommendation-item {
+    max-width: 250px;
+    margin: 0 auto;
+  }
+}
+
+/* Loading States */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #007acc;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 1rem; }
+.mt-4 { margin-top: 1.5rem; }
+
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 1rem; }
+.mb-4 { margin-bottom: 1.5rem; }
+
+.p-1 { padding: 0.25rem; }
+.p-2 { padding: 0.5rem; }
+.p-3 { padding: 1rem; }
+.p-4 { padding: 1.5rem; }
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .product-recommendations {
+    background: #2d3748;
+    color: #e2e8f0;
+  }
+  
+  .product-recommendations h3 {
+    color: #f7fafc;
+  }
+  
+  .recommendation-item h4 {
+    color: #e2e8f0;
+  }
+  
+  .recommendation-item p {
+    color: #a0aec0;
+  }
+}
